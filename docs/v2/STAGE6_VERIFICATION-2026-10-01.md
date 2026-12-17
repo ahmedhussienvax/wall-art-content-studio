@@ -1,0 +1,19 @@
+# Stage 6 verification — 2026-10-01
+
+The final full regression suite passed on 2026-10-02 in the isolated Stage 6 implementation: **150 tests, zero failures, errors or skips**, in 1,833.234 seconds. All 83 source/test/app file hashes were unchanged during the run, and every baseline test file remains byte-identical to the installed Stage 5 snapshot. The baseline contained 116 tests.
+
+The command was `python -B -m unittest discover -s tests -p test*.py -v`. Evidence is retained in `reports/qa-continuation-qa-final-20261002-v3/result.json` and its `unittest.log` in the Stage 6 review workspace. The log SHA-256 is `748830ebf431e78b6beee587bd966056e1cabb02fa8e581f931ddb4b680e0240`.
+
+The suite exercises actual filesystem and subprocess boundaries, interruption/recovery, stale inputs, concurrent edits, model/probe identity, usage/output limits, child cleanup, request validation, registered review artifacts and exact-language consent. A previous full run exposed a queue-lock race during running pause/cancel. The corrected worker distinguishes advisory contention from invalid job data; the original controls, an added held-lock regression and repeated controls pass. Failed earlier evidence is retained separately.
+
+The unchanged strict quality hook passes all 17 changed Python files, with zero failures/skips, stable bytes and autofix disabled. Ruff is 0.16.9. Documentation checks pass all ten release documents, 63 command examples, 105 local links and 13 help commands; 25 historical artifacts remain unchanged.
+
+The live pre-install preservation check passed: all 1,052 protected files match the baseline, all 12 legacy bilingual export packages verify and all 24 historical language decisions remain current. There are no extra real records, and read-only checks preserve the workspace bytes.
+
+Final Chromium verification passed **70 of 70 cases**, with zero JavaScript errors and unchanged source/test/app hashes. The matrix covers six and twelve pieces, six review stages, both article languages and widths 375/768/1440: 42 visual cases, eight delayed/broken-media cases, six stale/artifact/API-text security cases and fourteen actual synthetic decisions. Root visually inspected the whole composition and mobile Arabic presentation, including twelve-piece orientation and readable decision controls. Its final serial run uses a 45-second initial navigation allowance; interaction assertions remain 15 seconds and the application's preview timeout remains 30 seconds. An earlier concurrent run exceeded the original 15-second startup allowance; no startup performance guarantee is inferred from functional verification.
+
+Independent code, security and test review concluded PASS with no unresolved findings. `reports/qa-review.json` binds the same 83 files as the full suite and final browser report, `reports/qa-browser-continuation-browser-final-20261002-v4/browser-report.json`. Logs, screenshots, freshly generated six/twelve-piece fixture manifests and their actual saved bytes were rechecked before that verdict. Browser loading proves only that review media rendered; the owner must still supply genuine inspection and consent.
+
+Target installation is established only by the separate `docs/v2/STAGE6_INSTALLATION-2026-10-01.json` receipt after all current evidence and target checks pass. The manifest-backed installer has an independent code review and 22 passing synthetic checks covering evidence tampering, unsafe paths, unreadable directories, conflicts, partial installation, repeat planning and identical-plan recovery. A synthetic installer check is not application verification.
+
+All runtime tests use explicitly synthetic subprocess fixtures and all new test decisions use synthetic workspaces. The [milestone](STAGE6_MILESTONE.md) and [usage guide](STAGE6_USAGE.md) describe the bounded code scope and remaining real inputs.

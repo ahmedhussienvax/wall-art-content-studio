@@ -1,0 +1,65 @@
+# Local dependencies and caches
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Production inputs, runtime state and generated deliverables
+/inbox/
+/work/
+/exports/
+/.tmp/
+/backups/
+/snapshots/
+.workflow.lock
+*.log
+/OWNER_SETUP_INPUTS.md
+/images_list - Sheet5.csv
+
+# Artwork and generated media (add synthetic fixtures explicitly if required)
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.tif
+*.tiff
+*.gif
+*.pdf
+*.mp4
+
+# Credentials and machine-local account/tool configuration
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+.codex/
+.claude/
+.opencode/
+.mcp.json
+.npmrc
+.pypirc
+.netrc
+auth.json
+credentials.json
+credentials.*.json
+service-account*.json
+secrets.json
+secrets.yaml
+secrets.yml
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Business production inputs and local-only process records
+/source-inputs/
+/.private-docs/

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Review studio · Framzia</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <header class="masthead">
+    <a class="brand" href="#overview" aria-label="Framzia review studio, overview"><span class="brand-mark" aria-hidden="true"></span><span>framzia<span class="brand-caption">REVIEW STUDIO</span></span></a>
+    <div class="local-label"><span class="status-dot" aria-hidden="true"></span>Local workspace</div>
+    <label class="batch-picker" for="batch-select"><span>Batch</span><select id="batch-select" disabled><option value="">Loading batches…</option></select></label>
+  </header>
+  <div class="workspace-heading">
+    <div><p class="eyebrow">From artwork to a room of its own</p><h1>A considered view.</h1></div>
+    <button class="button quiet" id="refresh-status" type="button">Refresh workspace <span aria-hidden="true">↻</span></button>
+  </div>
+  <nav class="workspace-nav" aria-label="Workspace views">
+    <a href="#overview" data-view="overview" aria-current="page">Overview</a>
+    <a href="#reviews" data-view="reviews">Review inbox <span class="count" id="review-count">—</span></a>
+    <a href="#queue" data-view="queue">Work queue <span class="count" id="queue-count">—</span></a>
+    <a href="#setup" data-view="setup">Setup &amp; Diagnostics</a>
+    <span class="sync-label" id="sync-label" role="status">Connecting…</span>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <div id="toast" class="toast" role="alert" aria-live="assertive" hidden></div>
+    <section id="view-overview" class="view" aria-label="Batch overview">
+      <div class="overview-grid">
+        <section class="next-step panel" aria-labelledby="next-title">
+          <p class="eyebrow">Your next step</p><h2 id="next-title">Opening the workspace…</h2>
+          <p id="next-description" class="lead">The current records will appear here.</p><div id="next-controls" class="button-row"></div>
+          <div class="batch-metrics" id="batch-metrics"></div>
+        </section>
+        <aside class="runtime-card panel" aria-labelledby="runtime-title">
+          <p class="eyebrow">Execution</p><div class="section-heading"><h2 id="runtime-title">Runtime</h2><span id="runtime-badge" class="badge">Checking</span></div>
+          <p id="runtime-description">Reading runtime readiness.</p><ul id="runtime-issues" class="plain-list"></ul>
+          <div class="button-row"><button class="button primary" id="run-once" type="button" disabled>Run once</button><button class="button" id="queue-toggle" type="button" disabled>Pause queue</button></div>
+          <details class="technical"><summary>Runtime &amp; limits</summary><pre id="runtime-details">Not yet loaded.</pre></details>
+        </aside>
+      </div>
+      <section class="section-block" aria-labelledby="shortlist-title">
+        <div class="section-heading"><div><p class="eyebrow">Artistic Alternatives</p><h2 id="shortlist-title">Candidate Shortlist &amp; Layouts</h2></div><span id="shortlist-count" class="badge">0 candidates</span></div>
+        <div id="candidate-shortlist-panel" class="shortlist-grid"><p class="empty-copy">No candidate alternatives prepared yet.</p></div>
+      </section>
+      <section class="section-block" aria-labelledby="attention-title">
+        <div class="section-heading"><div><p class="eyebrow">Keep things moving</p><h2 id="attention-title">Needs your attention</h2></div><a class="text-link" href="#reviews">Open review inbox <span aria-hidden="true">↗</span></a></div>
+        <div id="next-actions" class="action-list"><p class="empty-copy">Loading next actions…</p></div>
+      </section>
+    </section>
+    <section id="view-reviews" class="view" aria-label="Visual review inbox" hidden>
+      <div class="review-layout">
+        <aside class="inbox-sidebar" aria-labelledby="inbox-title">
+          <div class="section-heading"><h2 id="inbox-title">The review table</h2><span id="inbox-total" class="small-copy"></span></div>
+          <label class="field-label" for="review-filter">Stage</label><select id="review-filter"><option value="all">All stages</option><option value="creative">Artistic selections</option><option value="source">Artwork sources</option><option value="product">Product facts</option><option value="template">Room templates</option><option value="mockup">Wall mockups</option><option value="article">Articles</option></select>
+          <label class="field-label" for="review-status-filter">Review status</label><select id="review-status-filter"><option value="all">All statuses</option><option value="pending">Pending / Unresolved</option><option value="ready">Ready to approve</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="changes-requested">Changes requested</option><option value="stale">Stale</option></select>
+          <label class="field-label" for="review-search">Search</label><input type="search" id="review-search" placeholder="Search filename or ID…">
+          <div class="shortcuts-hint"><span class="small-copy">Shortcuts: <strong>A</strong> approve · <strong>R</strong> reject · <strong>C</strong> changes · <strong>J</strong>/<strong>K</strong> navigate</span></div>
+          <div id="review-list" class="review-list"></div>
+          <p class="small-copy inbox-note">Each stage has its own decision. Arabic and English editions are reviewed separately.</p>
+        </aside>
+        <div id="review-workspace" class="review-workspace">
+          <div class="review-empty"><span class="empty-frame" aria-hidden="true"></span><p class="eyebrow">Space to look closely</p><h2>Select a review</h2><p>See the whole composition, inspect the details, then leave your decision.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="view-queue" class="view" aria-labelledby="queue-title" hidden>
+      <div class="section-heading queue-heading"><div><p class="eyebrow">Work in progress</p><h2 id="queue-title">One clear step at a time.</h2></div><label class="queue-filter" for="job-filter">Show<select id="job-filter"><option value="active">Active &amp; waiting</option><option value="all">All jobs</option><option value="completed">Completed</option><option value="failed">Needs help</option></select></label></div>
+      <p class="section-intro">Jobs retain their attempts and results. Pausing the queue prevents new work from starting.</p>
+      <div id="queue-state" class="queue-state"></div><div id="job-list" class="job-list"></div>
+    </section>
+    <section id="view-setup" class="view" aria-label="Operator Setup and Diagnostics" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Host environment &amp; runtime configuration</p>
+          <h2>Operator Setup &amp; Diagnostics</h2>
+        </div>
+        <button class="button" id="refresh-diagnostics" type="button">Refresh diagnostics ↻</button>
+      </div>
+      <p class="section-intro">Safe guided setup inspection. All runtime execution remains disabled (enabled: false) by default until explicit operator probe authorization.</p>
+
+      <div class="setup-grid">
+        <!-- Checklist panel (M01) -->
+        <section class="panel" aria-labelledby="checklist-title">
+          <div class="section-heading">
+            <h3 id="checklist-title">System Readiness Checklist</h3>
+            <span id="setup-status-badge" class="badge">Checking</span>
+          </div>
+          <div id="setup-checklist" class="setup-checklist-items">
+            <p class="empty-copy">Loading diagnostics…</p>
+          </div>
+          <div class="section-heading setup-issues-heading">
+            <h4>Actionable Setup Items</h4>
+          </div>
+          <div id="setup-actionable-issues" class="action-list"></div>
+        </section>
+
+        <!-- Draft Configuration Form (M02) -->
+        <section class="panel" aria-labelledby="config-form-title">
+          <div class="section-heading">
+            <h3 id="config-form-title">Runtime Draft Configuration</h3>
+            <span id="config-status-badge" class="badge">Draft</span>
+          </div>
+          <form id="setup-config-form" class="setup-form" onsubmit="return false;">
+            <div class="form-group">
+              <label class="field-label" for="cfg-backend">Runtime Interface</label>
+              <select id="cfg-backend"><option value="opencode">OpenCode CLI</option><option value="antigravity">Antigravity CLI</option></select>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="cfg-model">Model Identifier</label>
+              <input type="text" id="cfg-model" placeholder="e.g. opencode/glm-4v" required>
+              <p class="small-copy" id="cfg-model-format">Format: provider/model identifier</p>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="cfg-policy">Usage Policy</label>
+              <select id="cfg-policy">
+                <option value="calls-only">calls-only (enforce call quotas)</option>
+                <option value="reported-cost">reported-cost (track external cost reports)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="cfg-max-cost">Max Reported Cost (USD)</label>
+              <input type="number" id="cfg-max-cost" min="0.01" max="10000" step="0.01" placeholder="e.g. 5.00">
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="cfg-executable">Native Executable Path</label>
+              <input type="text" id="cfg-executable" placeholder="Leave empty for auto-discovery">
+              <p class="small-copy">Must be a native executable. Shell shims (.cmd, .bat, .ps1) are rejected.</p>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="cfg-timeout">Timeout (seconds)</label>
+              <input type="number" id="cfg-timeout" min="10" max="1800" value="180">
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="cfg-max-calls">Max Total Calls</label>
+              <input type="number" id="cfg-max-calls" min="1" max="1000" value="20">
+              <p class="small-copy">Shared runtime attempt allowance, including capability probes</p>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="cfg-photos-path">Product Photos Folder</label>
+              <input type="text" id="cfg-photos-path" placeholder="e.g. inbox/Batch_001/photos">
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="cfg-masters-path">Clean Masters Folder</label>
+              <input type="text" id="cfg-masters-path" placeholder="e.g. inbox/Batch_001/masters">
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="cfg-base-url">Canonical Base URL</label>
+              <input type="url" id="cfg-base-url" placeholder="https://framzia.com/articles/">
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="cfg-notes">Owner Notes</label>
+              <textarea id="cfg-notes" rows="3" placeholder="Operating instructions, styling preferences, or notes..."></textarea>
+            </div>
+            <div class="button-row">
+              <button class="button primary" id="save-setup-draft-btn" type="button">Save Draft</button>
+              <button class="button quiet" id="preview-setup-btn" type="button">Preview Changes</button>
+              <button class="button" id="apply-setup-btn" type="button">Apply to Config</button>
+            </div>
+            <div id="setup-diff-preview" class="setup-diff-panel" hidden></div>
+            <p id="setup-form-feedback" class="small-copy form-feedback"></p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span>Framzia · Artwork, thoughtfully placed.</span><span>Protected local review · Decisions do not publish content</span></footer>
+  <noscript><p class="notice">JavaScript is required for the local review app. The command-line workflow remains available.</p></noscript>
+</body>
+</html>

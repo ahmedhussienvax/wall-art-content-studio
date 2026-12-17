@@ -1,0 +1,356 @@
+{
+  "schema_version": 2,
+  "kind": "browser-scenario-registry",
+  "scenarios": {
+    "B01": {
+      "title": "Boot real app, navigate views and switch two batches",
+      "required_checks": [
+        "assets_loaded",
+        "csrf_session",
+        "batch_switch",
+        "no_cross_batch_leak",
+        "no_unexpected_errors"
+      ],
+      "viewports": [
+        "375x667",
+        "768x1024",
+        "1440x900"
+      ],
+      "languages": [
+        "ltr",
+        "rtl"
+      ]
+    },
+    "B02": {
+      "title": "Setup draft editing, diff preview, and exact-version apply",
+      "required_checks": [
+        "independent_reread",
+        "hidden_limits_preserved",
+        "invalid_blocked",
+        "execution_disabled_by_default",
+        "stale_preview_apply_refused",
+        "complete_form_grid_saved_reloaded",
+        "cli_counterpart_verified"
+      ],
+      "viewports": [
+        "375x667",
+        "768x1024",
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B03": {
+      "title": "Search and combined stage/status filters over real records",
+      "required_checks": [
+        "filename_search",
+        "product_id_search",
+        "stage_filter",
+        "status_filter",
+        "empty_results_handled",
+        "combined_filters_verified",
+        "immutable_fact_payload_verified",
+        "complete_form_grid_saved_reloaded"
+      ],
+      "viewports": [
+        "375x667",
+        "768x1024",
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B04": {
+      "title": "Compare whole candidates and inspect originals/details",
+      "required_checks": [
+        "two_candidates_compared",
+        "roles_and_rationale_visible",
+        "uncertainties_and_exclusions_visible",
+        "asymmetric_marker_orientation",
+        "actual_role_values_visible",
+        "saved_exclusion_uncertainty_visible",
+        "common_visual_viewports"
+      ],
+      "viewports": [
+        "375x667",
+        "768x1024",
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B05": {
+      "title": "Template draft geometry validation and provisional render",
+      "required_checks": [
+        "invalid_geometry_rejected",
+        "valid_geometry_renders",
+        "provisional_not_approved",
+        "scale_label_truthful",
+        "schema_overlap_bounds_preserve_canonical",
+        "corrected_geometry_saved_reloaded",
+        "registered_details_match_selected_sources",
+        "complete_form_grid_saved_reloaded"
+      ],
+      "viewports": [
+        "375x667",
+        "768x1024",
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B06": {
+      "title": "Edit Arabic text/metadata, audit and submit",
+      "required_checks": [
+        "arabic_draft_saved",
+        "audit_clean",
+        "submission_recorded",
+        "english_authority_untouched",
+        "full_optional_metadata_preserved",
+        "save_reload_submit_at_all_viewports",
+        "rejected_save_preserves_canonical",
+        "intentional_metadata_clearing_verified"
+      ],
+      "viewports": [
+        "375x667",
+        "768x1024",
+        "1440x900"
+      ],
+      "languages": [
+        "rtl"
+      ]
+    },
+    "B07": {
+      "title": "Edit English text/metadata and inspect both review pages",
+      "required_checks": [
+        "english_draft_saved",
+        "audit_clean",
+        "arabic_authority_untouched",
+        "separate_review_pages",
+        "full_optional_metadata_preserved",
+        "save_reload_submit_at_all_viewports",
+        "rejected_save_preserves_canonical"
+      ],
+      "viewports": [
+        "375x667",
+        "768x1024",
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B08": {
+      "title": "Change shared facts/source, explicit refresh, invalidate reviews",
+      "required_checks": [
+        "shared_change_detected",
+        "drift_shown",
+        "explicit_refresh_required",
+        "both_editions_require_resubmission"
+      ],
+      "viewports": [
+        "1440x900"
+      ],
+      "languages": [
+        "rtl",
+        "ltr"
+      ]
+    },
+    "B09": {
+      "title": "Delayed image decode blocks consent controls",
+      "required_checks": [
+        "consent_disabled_until_decode",
+        "decode_completion_enables",
+        "no_persisted_decision_before_completion"
+      ],
+      "viewports": [
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B10": {
+      "title": "Missing or broken media blocks consent and backend rejects",
+      "required_checks": [
+        "broken_media_blocks_ui",
+        "error_message_explains_failure",
+        "backend_rejects_unserved_or_tampered"
+      ],
+      "viewports": [
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B11": {
+      "title": "Eligible approve, explicit reject and request-changes through UI",
+      "required_checks": [
+        "real_approve_persisted",
+        "real_reject_persisted",
+        "real_request_changes_persisted",
+        "independent_backend_reread",
+        "stale_tokens_refused"
+      ],
+      "viewports": [
+        "1440x900"
+      ],
+      "languages": [
+        "rtl",
+        "ltr"
+      ]
+    },
+    "B12": {
+      "title": "Two browser editors plus external edit during worker apply",
+      "required_checks": [
+        "foreign_lease_collision_refused",
+        "human_and_incoming_bytes_retained",
+        "reconciliation_visible"
+      ],
+      "viewports": [
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B13": {
+      "title": "Delayed older responses do not replace state or wipe dirty inputs",
+      "required_checks": [
+        "stale_response_discarded",
+        "dirty_editor_preserved",
+        "no_cross_batch_poll_leak"
+      ],
+      "viewports": [
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B14": {
+      "title": "Server restart during open review invalidates stale tokens",
+      "required_checks": [
+        "stale_session_rejected_on_restart",
+        "safe_reconnect_fresh_token",
+        "no_automatic_replay"
+      ],
+      "viewports": [
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B15": {
+      "title": "Queue actions against deterministic synthetic jobs",
+      "required_checks": [
+        "controls_match_transitions",
+        "pause_resume_cancel_persisted",
+        "terminal_failed_no_retry",
+        "live_ownership_not_stolen",
+        "owned_child_cleanup_verified"
+      ],
+      "viewports": [
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B16": {
+      "title": "Keyboard-only navigation and responsive ar/en editing/review",
+      "required_checks": [
+        "visible_focus",
+        "tab_order",
+        "shortcuts_honor_state",
+        "no_mirroring_of_artwork",
+        "responsive_frame_readability",
+        "labels_announcements_focus_recovery",
+        "hidden_ineligible_shortcuts_refused"
+      ],
+      "viewports": [
+        "375x667",
+        "768x1024",
+        "1440x900"
+      ],
+      "languages": [
+        "rtl",
+        "ltr"
+      ]
+    },
+    "B17": {
+      "title": "Lightweight overview ticks and selected-detail refresh",
+      "required_checks": [
+        "ticks_use_overview_endpoint",
+        "no_all_batch_status_per_tick",
+        "mutations_trigger_detail_refresh",
+        "natural_periodic_ticks_observed",
+        "visible_completion_runtime_queue_updates",
+        "bounded_network_traces",
+        "repeated_equivalent_work_measurements",
+        "same_hash_review_state_preserved",
+        "changed_hash_invalidates_old_authority",
+        "same_hash_stale_draft_hydration_preserves_dirty_revision"
+      ],
+      "viewports": [
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B18": {
+      "title": "Protected V2 preview and approved bilingual export",
+      "required_checks": [
+        "preview_has_noindex",
+        "unapproved_language_blocks_export",
+        "approved_bilingual_export_succeeds",
+        "stale_language_blocks_export",
+        "export_metadata_render_identities_verified"
+      ],
+      "viewports": [
+        "1440x900"
+      ],
+      "languages": [
+        "rtl",
+        "ltr"
+      ]
+    },
+    "B19": {
+      "title": "Diagnostics display for disabled runtime, missing probe, exhausted policy",
+      "required_checks": [
+        "disabled_runtime_diagnosed",
+        "missing_probe_diagnosed",
+        "reported_cost_missing_blocks_admission",
+        "doctor_summary_matches_ui",
+        "visible_actor_stage_agreement"
+      ],
+      "viewports": [
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    },
+    "B20": {
+      "title": "Render and inspect 6-12 piece matrix with deliberate fault injection",
+      "required_checks": [
+        "counts_6_to_12_matrix_rendered",
+        "mixed_sizes_and_projections_verified",
+        "deliberate_fault_causes_expected_failure"
+      ],
+      "viewports": [
+        "1440x900"
+      ],
+      "languages": [
+        "ltr"
+      ]
+    }
+  }
+}
